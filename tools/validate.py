@@ -83,6 +83,14 @@ def validate_entry(e, fetch=False):
               and 0x10000 <= int(o, 16) < size and int(o, 16) % 0x10000 == 0, "Invalid offset")
     check(isinstance(e["requirements"], list) and all(isinstance(x, str) and len(x) <= 200
           for x in e["requirements"]), "Invalid requirements")
+    review = e.get("review", {})
+    check(isinstance(review, dict), "Invalid review")
+    for key in ("hardware_test_url", "publisher_verification_url"):
+        if key in review:
+            url = urllib.parse.urlsplit(review[key])
+            check(url.scheme == "https" and url.netloc == "github.com", "Invalid review evidence URL")
+    if "hardware_test_url" in review:
+        check(review.get("hardware_test_board") == e["board"], "Hardware test board must match entry")
     asset_url(e["image_url"], repo)
     asset_url(e["partition_url"], repo)
     if not fetch:

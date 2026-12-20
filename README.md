@@ -26,6 +26,8 @@ CI checks metadata, release URLs, image hashes and chip IDs, partition fingerpri
 
 Apps must verify the connected chip, flash size, installed table and slot, back up flash and verify writes. Each creator retains their rights and license.
 
+Maintainers may add a `review` object with `hardware_test_board`, `hardware_test_url` and/or `publisher_verification_url` after checking the evidence. Contributors should provide evidence in the pull request. Reviewers must remove unsupported claims. These labels describe the recorded review, and do not guarantee that firmware will boot.
+
 ## Credits
 
 Built for [ESP Flasher](https://github.com/Dzarda7/esp-flasher-android) by Jaroslav Burian and [ESP32 Bit Pirate](https://github.com/geo-tp/ESP32-Bit-Pirate) by geo-tp. Each entry links to its creator and source.
