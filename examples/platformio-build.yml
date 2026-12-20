@@ -1,0 +1,24 @@
+# Copy to .github/workflows/build-firmware.yml in the creator's firmware repo.
+# Adjust the environment and paths to match platformio.ini.
+name: Build firmware
+on: [workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install platformio
+      - run: pio run -e s3-supermini
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-s3-supermini
+          path: |
+            .pio/build/s3-supermini/firmware.bin
+            .pio/build/s3-supermini/partitions.bin

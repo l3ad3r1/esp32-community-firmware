@@ -1,0 +1,24 @@
+{
+  "id": "example-s3-1-0",
+  "name": "Example firmware",
+  "version": "1.0",
+  "creator": "Creator",
+  "description": "Describe the firmware",
+  "repository": "https://github.com/OWNER/PROJECT",
+  "documentation": "https://github.com/OWNER/PROJECT#readme",
+  "license": "MIT",
+  "board": "ESP32-S3 Super Mini",
+  "chip": "ESP32-S3",
+  "flash_bytes": 4194304,
+  "image_url": "https://github.com/OWNER/PROJECT/releases/download/v1.0/firmware.bin",
+  "image_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "partition_url": "https://github.com/OWNER/PROJECT/releases/download/v1.0/partitions.bin",
+  "partition_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "partition_entries_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "allowed_offsets": [
+    "0x10000"
+  ],
+  "requirements": [
+    "No additional hardware"
+  ]
+}
