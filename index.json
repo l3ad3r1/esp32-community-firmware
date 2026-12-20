@@ -26,31 +26,9 @@
         "AS7341-V2 sensor",
         "See source for display and button wiring"
       ]
-    },
-    {
-      "id": "bit-pirate-workbench-s3-1-9",
-      "name": "Bit Pirate Workbench",
-      "version": "1.9-workbench",
-      "creator": "geo-tp and Workbench contributors",
-      "description": "Bit Pirate v1.9 with BLE companion, persistent hotspot settings and device health reporting. Requires the matching 4 MB partition layout.",
-      "repository": "https://github.com/l3ad3r1/bit-pirate-companion",
-      "documentation": "https://github.com/l3ad3r1/bit-pirate-companion#readme",
-      "license": "MIT",
-      "board": "ESP32-S3 Super Mini",
-      "chip": "ESP32-S3",
-      "flash_bytes": 4194304,
-      "image_url": "https://github.com/l3ad3r1/bit-pirate-companion/releases/download/workbench-s3-4mb-v1.9/firmware.bin",
-      "image_sha256": "dd3fb6c4b3c499cf98f728282cd85ef5cc2252fae5ea5a891b3b70676160f907",
-      "partition_url": "https://github.com/l3ad3r1/bit-pirate-companion/releases/download/workbench-s3-4mb-v1.9/partitions.bin",
-      "partition_sha256": "03da08208506e9b248dd7a608cf64e91118494f7d58b0d9a88a1b2d79f0e51ab",
-      "partition_entries_sha256": "7bd0ed2927fe51019eb0f1e1401282e00f594e56f6696f0794e2812ba53dc9a8",
-      "allowed_offsets": [
-        "0x10000"
-      ],
-      "requirements": [
-        "No additional hardware for the base terminal",
-        "Optional features may require peripherals"
-      ]
     }
+  ],
+  "revoked": [
+    "dd3fb6c4b3c499cf98f728282cd85ef5cc2252fae5ea5a891b3b70676160f907"
   ]
 }

@@ -2,7 +2,25 @@
 import argparse
 import json
 from pathlib import Path
-from validate import digest, validate_entry, validate_image
+from validate import (IMAGE_LIMIT, INDEX_LIMIT, check, digest, unique_fields, validate_image,
+                      validate_metadata, validate_table)
+
+
+def bounded_read(path, limit):
+    with path.open("rb") as stream:
+        data = stream.read(limit + 1)
+    check(len(data) <= limit, f"{path.name} exceeds size limit")
+    return data
+
+
+def prepare_entry(metadata, image, table):
+    check(isinstance(metadata, dict), "Invalid metadata")
+    entry = dict(metadata, image_sha256=digest(image), partition_sha256=digest(table))
+    validate_metadata(entry)
+    validate_image(image, entry["chip"], entry["flash_bytes"])
+    entry["partition_entries_sha256"] = validate_table(
+        table, entry["flash_bytes"], entry["allowed_offsets"], len(image))
+    return entry
 
 
 def main():
@@ -12,17 +30,8 @@ def main():
     parser.add_argument("--partitions", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    entry = json.loads(args.metadata.read_text(encoding="utf-8"))
-    image, table = args.image.read_bytes(), args.partitions.read_bytes()
-    validate_image(image, entry["chip"])
-    end = 0
-    while end + 32 <= len(table) and table[end:end+2] == b"\xaa\x50":
-        end += 32
-    if not end or end + 32 > len(table) or table[end:end+2] != b"\xeb\xeb":
-        raise ValueError("Missing partition checksum marker")
-    entry.update(image_sha256=digest(image), partition_sha256=digest(table),
-                 partition_entries_sha256=digest(table[:end]))
-    validate_entry(entry)
+    metadata = json.loads(bounded_read(args.metadata, INDEX_LIMIT).decode("utf-8"), object_pairs_hook=unique_fields)
+    entry = prepare_entry(metadata, bounded_read(args.image, IMAGE_LIMIT), bounded_read(args.partitions, 4096))
     args.output.write_text(json.dumps(entry, indent=2) + "\n", encoding="utf-8")
 
 
